@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A Very Chinese Time in My Life</title>
+<style>
+@font-face{font-family:Roc;src:url(fonts/RocGrotesk-Light.otf);font-weight:300}
+@font-face{font-family:Roc;src:url(fonts/RocGrotesk-Regular.otf);font-weight:400}
+@font-face{font-family:Roc;src:url(fonts/RocGrotesk-Medium.otf);font-weight:500}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#D9D9D9;color:#000;font-family:Roc,system-ui,sans-serif;font-weight:400;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+p,.vbox,.def,.card .q{text-wrap:pretty}
+#spacer{width:1px}
+#stage{position:fixed;inset:0;overflow:hidden;background:#D9D9D9}
+#track{position:absolute;left:0;top:0;width:23060px;height:963px;transform-origin:0 0;will-change:transform}
+.a{position:absolute}
+.blk{background:#000}
+.ph{background:#d9d9d9;overflow:hidden}
+.ph img,.ph video{width:100%;height:100%;object-fit:cover;display:block}
+.ph .lbl{position:absolute;left:16px;bottom:14px;font-size:15px;color:#8a8a8a}
+.img{overflow:hidden}
+.img img{width:100%;height:100%;object-fit:cover;display:block}
+.t28{font-size:28px;line-height:37px}
+.w{color:#D9D9D9}
+.word{will-change:transform}
+
+/* vertical slide */
+#vcol{left:6473px;top:0;width:4127px;height:963px;z-index:3;pointer-events:none}
+.vbox{pointer-events:auto}
+.vbox{position:absolute;width:1000px;background:#D9D9D9;border:1px solid #000;text-align:center;padding:56px 64px;font-size:28px;line-height:43px}
+.vbox h3{font-size:60px!important}
+.vbox h3{font-weight:500;-webkit-text-stroke:.7px #000;font-size:64px;line-height:103px;margin-bottom:6px}
+.vbox h3 span{font-weight:400;-webkit-text-stroke:0}
+
+.pop{z-index:2;opacity:0;transform:scale(.7) translateY(40px);transition:opacity .35s ease,transform .55s cubic-bezier(.2,1.35,.4,1)}
+.pop.on{opacity:1;transform:none}
+
+/* terms chart */
+#chart{left:10673px;top:-10px;width:888px;height:975px;background:#D9D9D9;border:1px solid #000}
+#chart .head{position:absolute;left:54px;top:139px;width:557px;font-size:36px;line-height:37px}
+.term{position:absolute;left:50px;font-weight:500;font-size:64px;line-height:43px;white-space:nowrap;cursor:default;padding:12px 0;margin-top:-12px}
+.rule{position:absolute;height:1px;width:764px;background:#8c8c8c}
+.def{position:absolute;left:530px;width:310px;background:#D9D9D9;border:1px solid #000;padding:18px 20px;font-size:18px;line-height:24px;opacity:0;transform:translateY(6px);transition:opacity .25s,transform .25s;pointer-events:none}
+.def.on{opacity:1;transform:none}
+
+/* boxes */
+.box{background:#D9D9D9;border:1px solid #000}
+
+/* voices */
+.card{position:absolute;background:#D9D9D9;text-align:center;transition:opacity .35s,transform .35s}
+.card.out{opacity:0;transform:scale(.96)}
+.card .q{font-size:28px;line-height:43px}
+.card .by{font-size:15px;line-height:43px}
+.card.phc .q{color:#9a9a9a}
+.x{position:absolute;top:-18px;right:-14px;width:40px;height:40px;border-radius:50%;background:#D9D9D9;border:1px solid #000;font:400 28px/1 Roc,sans-serif;cursor:pointer;display:flex;align-items:center;justify-content:center;color:#000;transition:background .2s,color .2s}
+.x:hover{background:#000;color:#D9D9D9}
+
+/* about */
+#about{left:20270px;top:-14px;width:1494px;height:975px;background:#D9D9D9;border:1px solid #000;overflow:hidden}
+#about .big{position:absolute;left:28px;top:810px;font-size:128px;line-height:normal}
+#about .rl{position:absolute;left:3px;top:780px;width:724px;height:1px;background:#8c8c8c}
+#about .txt{position:absolute;left:28px;top:232px;width:659px;font-size:28px;line-height:37px}
+#about .bio{position:absolute;right:52px;top:835px;width:380px;font-size:15px;line-height:20px}
+#car{left:20988px;top:209px;width:776px;height:558px;overflow:hidden;background:#d9d9d9}
+#strip{display:flex;height:100%;will-change:transform}
+#strip img{width:var(--cw,776px);height:558px;object-fit:cover;flex:none;display:block}
+
+.small{font-size:15px;line-height:20px}
+#again{left:22693px;top:692px;width:214px;height:214px;border-radius:50%;background:#D9D9D9;border:0;cursor:pointer;display:flex;align-items:center;justify-content:center;color:#000;transition:transform .4s}
+#again:hover{transform:scale(1.05)}
+
+/* cursor ball on clickable things: grey over black, black over grey */
+#ball{position:fixed;left:0;top:0;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:#D9D9D9;mix-blend-mode:difference;pointer-events:none;z-index:50;transform:scale(0);transition:transform .2s ease}
+#ball.on{transform:scale(1)}
+@media (pointer:fine){a,button,.term,.x{cursor:none!important}}
+
+/* film grain on the grey background: one noise tile, jittered ~12 times a second */
+.grainfx{position:absolute;inset:-90px;pointer-events:none;background-image:var(--noise,none);background-size:180px 180px;will-change:transform}
+
+/* lines slide up into place as a paragraph comes on screen */
+.ln{display:block;overflow:hidden;padding-bottom:.12em;margin-bottom:-.12em}
+.li{display:block;transform:translateY(110%);transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.rv.in .li{transform:none}
+
+/* purchase pop-up */
+#buyPop{position:fixed;inset:0;z-index:40;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.55);opacity:0;pointer-events:none;transition:opacity .35s}
+#buyPop.open{opacity:1;pointer-events:auto}
+#buyPop .panel{position:relative;display:flex;width:min(880px,92vw);background:#D9D9D9;border:1px solid #000;transform:translateY(24px);transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+#buyPop.open .panel{transform:none}
+#buyPop .cover{flex:0 0 42%;background:#D9D9D9 url(img/about2.jpg) center/auto 100% no-repeat;border-right:1px solid #000;min-height:420px}
+#buyPop .info{flex:1;padding:44px 44px 40px}
+#buyPop .kick{font-weight:500;font-size:13px;text-transform:uppercase;letter-spacing:.02em}
+#buyPop h2{font-weight:400;font-size:34px;line-height:38px;margin:14px 0 14px}
+#buyPop .desc{font-size:16px;line-height:22px;margin-bottom:22px}
+#buyPop dl{display:grid;grid-template-columns:110px 1fr;font-size:15px;line-height:20px;border-top:1px solid #8c8c8c}
+#buyPop dt,#buyPop dd{padding:10px 0;border-bottom:1px solid #8c8c8c}
+#buyPop dt{font-weight:500;text-transform:uppercase;font-size:13px}
+#buyPop .go{display:inline-block;margin-top:26px;background:#D9D9D9;border:1px solid #000;border-radius:50px;padding:7px 20px;font:500 15px/normal Roc,sans-serif;text-transform:uppercase;color:#000;text-decoration:none;transition:background .2s,color .2s}
+#buyPop .go:hover{background:#000;color:#D9D9D9}
+#buyPop .x{top:-20px;right:-20px}
+@media (max-width:700px){#buyPop .panel{flex-direction:column}#buyPop .cover{min-height:220px;border-right:0;border-bottom:1px solid #000}#buyPop .info{padding:28px}}
+
+/* fixed ui */
+#label{line-height:1.25}
+#label .swap{display:inline-grid;overflow:hidden;vertical-align:top;height:1.25em}
+#label .swap span{grid-area:1/1;transition:transform .6s cubic-bezier(.7,0,.2,1),opacity .4s}
+#label .swap span{transform:translateY(110%);opacity:0}
+#label .swap span.on{transform:none;opacity:1}
+#label .swap span.past{transform:translateY(-110%);opacity:0}
+#label{position:fixed;left:16px;top:45px;font-weight:500;font-size:15px;text-transform:uppercase;color:#D9D9D9;mix-blend-mode:difference;z-index:5;text-decoration:none;white-space:nowrap}
+.btn{position:fixed;z-index:6;background:#D9D9D9;border:1px solid #000;border-radius:50px;padding:7px 20px;font:500 15px/normal Roc,sans-serif;text-transform:uppercase;color:#000;text-decoration:none;cursor:pointer;transition:background .2s,color .2s}
+.btn:hover{background:#000;color:#D9D9D9;border-color:#D9D9D9}
+#bAbout{left:430px;top:35px}
+#bBuy{left:50%;bottom:40px;transform:translateX(-50%);transition:background .2s,color .2s,opacity .3s}
+#bBuy.off{opacity:0;pointer-events:none}
+@media (max-width:700px){#bAbout{left:auto;right:16px}}
+</style>
+</head>
+<body>
+<div id="spacer"></div>
+<div id="ball" aria-hidden="true"></div>
+
+<a id="label" href="#" data-go="0">A very Chinese <span class="swap"><span>time?</span><span>future?</span><span>life?</span><span>time in my life</span></span></a>
+<button class="btn" id="bAbout" data-go="about">About</button>
+<button class="btn" id="bBuy">Purchase book</button>
+
+<div id="buyPop" role="dialog" aria-modal="true" aria-labelledby="buyTitle">
+  <div class="panel">
+    <div class="cover" role="img" aria-label="The book's holographic cover"></div>
+    <div class="info">
+      <p class="kick">Purchase book</p>
+      <h2 id="buyTitle">A Very Chinese Time in My Life</h2>
+      <p class="desc">A printed publication by Chloe Chow. Abstracted screenshots from my own feed, from 2020 to now, paired with writing on techno-orientalism, sinofuturism and the people living inside the trend.</p>
+      <dl>
+        <dt>Cover</dt><dd>Holographic</dd>
+        <dt>Chapters</dt><dd>A very Chinese future?<br>A very Chinese time?<br>A very Chinese life?</dd>
+        <dt>Price</dt><dd>Coming soon</dd>
+      </dl>
+      <a class="go" href="#" id="buyGo">Request a copy</a>
+    </div>
+    <button class="x" id="buyX" aria-label="Close"><svg width="18" height="18" viewBox="0 0 76 76" aria-hidden="true"><path d="M41.377 38L66.9824 63.6426L63.6426 66.9824L38 41.377L12.3574 66.9824L9.01758 63.6426L34.623 38L9.01758 12.3574L12.3574 9.01758L38 34.623L63.6426 9.01758L66.9824 12.3574L41.377 38Z" fill="currentColor"/></svg></button>
+  </div>
+</div>
+<div id="stage">
+<div class="grainfx" id="grainfx" aria-hidden="true"></div>
+<div id="track">
+
+  <!-- backgrounds -->
+  <div class="a blk tail" data-x="22591" style="left:22591px;top:-34px;width:469px;height:1015px"></div>
+  <div class="a blk" style="left:15198px;top:-96px;width:3560px;height:1059px"></div>
+  <div class="a blk" style="left:1984px;top:-60px;width:3570px;height:1083px"></div>
+
+  <!-- full-height images -->
+  <div class="a img" style="left:1044px;top:0;width:964px;height:963px"><img src="img/s1.jpg" alt=""></div>
+  <div class="a img" style="left:5529px;top:-1px;width:964px;height:963px"><img src="img/s2.jpg" alt=""></div>
+  <div class="a img" style="left:14301px;top:0;width:970px;height:963px"><img src="img/s3.jpg" alt=""></div>
+  <div class="a img word" data-w="LIF" style="left:18608px;top:0;width:964px;height:963px"><img src="img/s4.jpg" alt=""></div>
+
+  <!-- giant background title -->
+  <!-- background title, one image per word so each word can drift a little slower than the page -->
+  <div aria-hidden="true">
+    <img class="a word" data-w="A" src="img/w_A.png" style="left:531px;top:0;width:922px;height:963px" alt="">
+    <img class="a word" data-w="VERY" src="img/w_VERY.png" style="left:2653px;top:0;width:2354px;height:963px" alt="">
+    <img class="a word" data-w="CHINESE" src="img/w_CHINESE.png" style="left:5471px;top:0;width:5311px;height:963px" alt="">
+    <img class="a word" data-w="TIME" src="img/w_TIME.png" style="left:11562px;top:0;width:2086px;height:963px" alt="">
+    <img class="a word" data-w="IN" src="img/w_IN.png" style="left:14951px;top:0;width:1099px;height:963px" alt="">
+    <img class="a word" data-w="MY" src="img/w_MY.png" style="left:16360px;top:0;width:1886px;height:963px" alt="">
+    <img class="a word" data-w="LIF" src="img/w_LIF.png" style="left:18673px;top:0;width:1497px;height:963px" alt="">
+    <div class="a" style="left:2008px;top:0;width:900px;height:963px;overflow:hidden"><img class="word" data-w="VERY" src="img/v.png" style="position:absolute;left:-78.3px;top:19.7px;width:673px;height:925px" alt=""></div>
+    <div class="a" style="left:13500px;top:0;width:801px;height:963px;overflow:hidden"><img class="word" data-w="TIME" src="img/e.png" style="position:absolute;left:287.3px;top:19.7px;width:538px;height:925px" alt=""></div>
+  </div>
+
+  <!-- 1. intro -->
+  <div class="a t28" style="left:16px;top:283px;width:514px">
+    <p>Since late 2025, TikTok has been full of people saying they're "in a very Chinese time in their life." They drink hot water, wear house slippers, cook congee and follow "Chinese grandpa" morning routines.</p><br>
+    <p>The trend, also called Chinamaxxing, looks like a lighthearted celebration of Chinese culture. Here's where it came from, and what people in the Chinese diaspora think of it.</p>
+  </div>
+
+  <p class="a t28 w" style="left:1128px;top:144px;width:556px;font-weight:500">First, some of the videos that kept showing up on my For You page. At first I scrolled past them. After a while I started saving them, partly because they were funny and partly because I couldn't tell how I felt about them.</p>
+
+  <!-- 2. tiktok clips -->
+  <div class="a ph" style="left:2208px;top:200px;width:360px;height:731px"><video data-v src="vid/t1.mp4" poster="vid/t1.jpg" muted loop playsinline preload="metadata"></video></div>
+  <div class="a ph" style="left:2930px;top:90px;width:360px;height:731px"><video data-v src="vid/t2.mp4" poster="vid/t2.jpg" muted loop playsinline preload="metadata"></video></div>
+  <div class="a ph" style="left:3652px;top:200px;width:360px;height:731px"><video data-v src="vid/t3.mp4" poster="vid/t3.jpg" muted loop playsinline preload="metadata"></video></div>
+  <div class="a ph" style="left:4374px;top:110px;width:360px;height:731px"><video data-v src="vid/t4.mp4" poster="vid/t4.jpg" muted loop playsinline preload="metadata"></video></div>
+  <p class="a w" style="left:4066px;top:690px;width:254px;font-size:18px;line-height:20px">As I kept scrolling, I also started seeing videos of China's cities: neon, endless and futuristic, like something out of a sci-fi movie.</p>
+
+  <p class="a t28 w" style="left:4814px;top:405px;width:525px">Watching enough of these, I started noticing the same ideas over and over: China as the future, as something efficient and a little unreal. That way of seeing China didn't start on TikTok. It has a name, techno-orientalism, and it goes back much further.</p>
+
+  <!-- 3. vertical slide: between the H and E of CHINESE -->
+  <div class="a" id="vcol">
+    <div class="vbox" style="left:280px;top:130px">
+      <h3>Techno-Orientalism<span>:</span></h3>
+      <p>the phenomenon of imagining Asia and Asians in hypo- or hypertechnological terms in cultural productions and political discourse.</p>
+    </div>
+    <div class="vbox" style="left:1563px;bottom:130px">The term was coined in the 1990s to describe how the West saw Japan's tech boom. Japanese companies were dominating electronics and cars, and American media treated it as both a marvel and a threat. Films like Blade Runner imagined the future as a neon city covered in Asian signage, and Hong Kong's dense, glowing streets became the blueprint for the cyberpunk look. Asia was the future, but the people living there were mostly background.</div>
+    <div class="vbox" style="left:3127px;top:130px">As China's economy and technology grew, the same lens turned toward it. For years the line was "America innovates, China imitates." Then came DeepSeek, robots dancing on national TV, and livestreams of Chongqing that look like a sci-fi movie. The fear has softened into fascination, and that's where the trend comes from: the cities, the robots and the hot-water routines all picture China as something to watch from the outside.</div>
+  </div>
+
+  <!-- images that pop up around the boxes (left set by script) -->
+  <div class="a ph pop" data-box="0" data-pos="below"><img src="img/br.jpg" alt=""></div>
+  <div class="a ph pop" data-box="1" data-pos="above"><img src="img/hk.jpg" alt=""></div>
+  <div class="a ph pop" data-box="2" data-pos="below"><img src="img/robodance.jpg" alt=""></div>
+
+  <!-- 4. key terms -->
+  <div class="a" id="chart">
+    <p class="head">A few other words help explain how we got here.</p>
+    <div class="term" data-t="0" style="top:395px">Orientalism</div>
+    <div class="term" data-t="1" style="top:492px">Yellow peril</div>
+    <div class="term" data-t="2" style="top:589px">Cyberpunk</div>
+    <div class="term" data-t="3" style="top:686px">Sinofuturism</div>
+    <div class="term" data-t="4" style="top:783px">Chinamaxxing</div>
+    <div class="rule" style="left:58px;top:465px"></div>
+    <div class="rule" style="left:50px;top:562px"></div>
+    <div class="rule" style="left:50px;top:659px"></div>
+    <div class="rule" style="left:58px;top:756px"></div>
+    <div class="def" id="def"></div>
+  </div>
+
+  <!-- 5. chongqing -->
+  <div class="a ph" style="left:12093px;top:205px;width:944px;height:590px"><video data-v src="vid/cq.mp4" poster="vid/cq.jpg" muted loop playsinline preload="metadata"></video></div>
+  <div class="a box" style="left:12929px;top:114px;width:389px;height:242px"></div>
+  <p class="a t28" style="left:12958px;top:149px;width:331px;line-height:43px;text-align:center">Even my parents, who left China decades ago, started sending me videos of Chongqing.</p>
+
+  <p class="a w" style="left:14391px;top:144px;width:640px;font-size:40px;line-height:40px;font-weight:500;text-shadow:0 0 28px rgba(0,0,0,.55)">So what do others in the Chinese diaspora think?</p>
+
+  <!-- 6. voices -->
+  <div class="card" data-slot="0" style="left:15515px;top:286px;padding:40px 80px;max-width:667px"></div>
+  <div class="card" data-slot="1" style="left:16198px;top:445px;padding:50px;width:607px"></div>
+  <div class="card" data-slot="2" style="left:16974px;top:143px;padding:50px;width:607px"></div>
+
+  <p class="a t28 w" style="left:17830px;top:340px;width:540px">Thinking about my own habits and routines, and getting ready to visit Chongqing this winter break, I've come a long way with how I see this trend. Part of me finds it interesting that Gen&nbsp;Z is suddenly appreciating Chinese culture, especially while things in America feel so politically messy. But what intrigues me more is how China is pushing this story too. It's a reminder that you can't trust everything you see online.</p>
+
+  <!-- 7. about -->
+  <div class="a" id="about">
+    <div class="txt">
+      <p>This site is an introduction to the "very Chinese time" trend: what it is, where it came from, and how Chinese Americans feel about it. It's also a companion to my book.</p><br>
+      <p>A Very Chinese Time in My Life is a printed publication with a holographic cover. It pairs abstracted screenshots from my own feed, from 2020 to now, with writing on techno-orientalism, sinofuturism and the people living inside the trend. It has three chapters: A very Chinese future?, A very Chinese time? and A very Chinese life?</p>
+    </div>
+    <div class="rl"></div>
+    <p class="big">About</p>
+    <p class="bio">I'm Chloe Chow, a Chinese American designer based in Queens, New York, studying Communication Design at Parsons. I'm interested in how design shapes the way we see culture, and the ways it leaves things out.</p>
+  </div>
+  <div class="a" id="car"><div id="strip">
+    <img src="img/about1.jpg" alt=""><img src="img/neon.jpg" alt=""><img src="img/stream.jpg" alt=""><img src="img/tea.jpg" alt="">
+  </div></div>
+
+  <img class="a tail word" data-w="E2" data-x="21864" src="img/e_end.png" style="left:21864px;top:5.5px;width:627px;height:953px" alt="" aria-hidden="true">
+
+  <!-- 8. end -->
+  <p class="a small w tail" data-x="22646" style="left:22646px;top:168px;width:317px">Earlier this month, Liang Jiecai, a Chinese chef, died after an attack on a subway platform in Brooklyn. Anti-Asian violence is still happening in New York.</p>
+  <a class="a small w tail" data-x="22646" href="https://www.aafederation.org/" target="_blank" rel="noopener" style="left:22646px;top:283px;white-space:nowrap">Learn how to support Asian New Yorkers →</a>
+  <button class="a tail" data-x="22693" id="again" data-go="0" aria-label="Back to the start">
+    <svg width="104" height="78" viewBox="0 0 104 78" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 22H101V73H7"/><path d="M33 3L3 22L33 41"/></svg>
+  </button>
+
+</div>
+</div>
+
+<script>
+(function(){
+  var label=document.getElementById('label'), swaps=[].slice.call(label.querySelectorAll('.swap span')), lastSt=-1;
+  var W0=23060,W=W0,H=963,AB=20270,ABW=1494,CAR=718;
+  var about=document.getElementById('about'),car=document.getElementById('car'),tails=[].slice.call(document.querySelectorAll('.tail'));
+  var track=document.getElementById('track'),spacer=document.getElementById('spacer');
+  var vcol=document.getElementById('vcol'),strip=document.getElementById('strip'),buy=document.getElementById('bBuy');
+  var pops=[].slice.call(document.querySelectorAll('.pop'));
+  var wordC={}, wordEls={}, rvs=[];
+  function trackPos(el){ var x=0,y=0; while(el&&el!==track){ x+=el.offsetLeft; y+=el.offsetTop; el=el.offsetParent; } return [x,y]; }
+  // split paragraphs into lines (after fonts load) so each line can slide up
+  function splitLines(){
+    var els=document.querySelectorAll('#track p, #track .vbox');
+    [].forEach.call(els,function(el){
+      if(el.closest('.card')||el.closest('.def')) return;
+      if(el.children.length) return;           // only plain text blocks
+      var words=el.textContent.trim().split(/ +/); if(!words.length) return;
+      el.innerHTML=words.map(function(w){return '<span class="wd">'+w.replace(/&/g,'&amp;').replace(/</g,'&lt;')+'</span>'}).join(' ');
+      var lines=[],top=null;
+      [].forEach.call(el.querySelectorAll('.wd'),function(w){ if(w.offsetTop!==top){top=w.offsetTop;lines.push([])} lines[lines.length-1].push(w.textContent) });
+      el.innerHTML=lines.map(function(l,i){return '<span class="ln"><span class="li" style="transition-delay:'+(i*70)+'ms">'+l.join(' ')+'</span></span>'}).join('');
+      el.classList.add('rv'); rvs.push({el:el});
+    });
+  }
+  var s=1,vwd=1440,X=0,L=0,xp=0,P=2200;
+  var cur=0,target=0,raf=0;
+
+  function clamp(v,a,b){return v<a?a:v>b?b:v}
+  function layout(){
+    s=innerHeight/H; vwd=innerWidth/s;
+    // About fills the whole screen; everything after it moves over to make room
+    var extra=Math.max(0,Math.ceil(vwd-1494)); ABW=1494+extra; W=W0+extra;
+    track.style.width=W+'px'; about.style.width=ABW+'px';
+    car.style.left=(AB+CAR)+'px'; car.style.width=(ABW-CAR)+'px'; car.style.setProperty('--cw',(ABW-CAR)+'px');
+    tails.forEach(function(el){el.style.left=(+el.dataset.x+extra)+'px'});
+    X=Math.max(0,W-vwd);
+    xp=clamp(AB+ABW/2-vwd/2,0,X); L=X+P;   // About holds in the centre for P units
+    // About button ends where the intro text box ends (16px + 514px wide)
+    var ab=document.getElementById('bAbout');
+    ab.style.left=innerWidth>700?Math.round(530*s-ab.offsetWidth)+'px':'';
+    spacer.style.height=(L*s+innerHeight)+'px';
+    // images: big, one corner tucked under their own box, mostly visible,
+    // never over the factory photo (left) or the key terms box (right)
+    var bx=vcol.children, ox=vcol.offsetLeft, XMIN=6513, XMAX=10643;
+    var rects=[].map.call(bx,function(b){return {x:ox+b.offsetLeft,y:b.offsetTop,w:b.offsetWidth,h:b.offsetHeight}});
+    function cover(x,y,w,h,skip){var a=0;rects.forEach(function(r,i){if(i===skip)return;var ix=Math.max(0,Math.min(x+w,r.x+r.w)-Math.max(x,r.x)),iy=Math.max(0,Math.min(y+h,r.y+r.h)-Math.max(y,r.y));a+=ix*iy});return a/(w*h)}
+    pops.forEach(function(el){
+      var k=+el.dataset.box, r=rects[k];
+      if(!el._pos){
+        var ok=[],best=null,bestS=-9;
+        for(var t=0;t<600;t++){
+          var sc=.78+Math.random()*.22, w=540*sc, h=380*sc;
+          var below=el.dataset.pos==='below', left=Math.random()<.5;
+          var over=50+Math.random()*120, tuck=18+Math.random()*30;
+          var x=left? r.x-w+over : r.x+r.w-over;
+          var y=below? r.y+r.h-tuck : r.y-h+tuck;
+          if(x<XMIN||x+w>XMAX||y<10||y+h>H-10) continue;
+          var other=cover(x,y,w,h,k);           // how much other boxes hide it
+          var score=sc-other*4;
+          if(other<=.02) ok.push([x,y,w,h,sc]);
+          if(score>bestS){bestS=score;best=[x,y,w,h,sc]}
+        }
+        if(ok.length){var m=Math.max.apply(null,ok.map(function(o){return o[4]}));ok=ok.filter(function(o){return o[4]>=m-.06});}
+        el._pos= ok.length? ok[(Math.random()*ok.length)|0] : best;
+      }
+      var P_=el._pos;
+      el.style.width=Math.round(P_[2])+'px'; el.style.height=Math.round(P_[3])+'px';
+      el.style.left=Math.round(P_[0])+'px'; el.style.top=Math.round(P_[1])+'px';
+    });
+    // word centres (the last E moves with the About box, so measure after tails)
+    wordC={}; wordEls={};
+    [].forEach.call(document.querySelectorAll('.word'),function(el){
+      var k=el.dataset.w; (wordEls[k]=wordEls[k]||[]).push(el);
+      if(el.classList.contains('a')&&!(k in wordC)) wordC[k]=parseFloat(el.style.left)+parseFloat(el.style.width)/2;
+    });
+    rvs.forEach(function(r){ var o=trackPos(r.el); r._x=o[0]; r._w=r.el.offsetWidth; });
+    onScroll(); cur=target; render();
+  }
+  function toX(u){ return u<xp?u:(u<xp+P?xp:Math.min(X,u-P)); }
+  function toU(x){ return x<=xp?x:x+P; }
+  function onScroll(){ target=scrollY/s; if(!raf) raf=requestAnimationFrame(tick); }
+  function tick(){
+    raf=0; cur+= (target-cur)*0.2;
+    if(Math.abs(target-cur)<0.3) cur=target; else raf=requestAnimationFrame(tick);
+    render();
+  }
+  function render(){
+    var x=toX(cur);
+    // background words drift ~6% slower than the page; each sits exactly where
+    // it was designed when it's in the middle of the screen
+    var vc=x+vwd/2;
+    for(var k in wordC){ var dx=clamp((vc-wordC[k])*.06,-100,100), t='translate3d('+dx.toFixed(1)+'px,0,0)'; wordEls[k].forEach(function(el){el.style.transform=t}); }
+    // paragraphs reveal line by line when they reach the screen
+    for(var i=0;i<rvs.length;i++){ var r=rvs[i]; var on=r._x-x<vwd*.88 && r._x+r._w-x>0; if(on!==r._on){r._on=on;r.el.classList.toggle('in',on)} }
+    // header switches to the first chapter title once CHINESE comes on screen
+    // header shows the chapter you're in: time in my life, then future?, then life?
+    var st=x>AB-vwd*.5?3:(x>14200?2:(x>5300?1:0));   // back to the full title for About
+    if(st!==lastSt){ lastSt=st; swaps.forEach(function(el,i){ el.classList.toggle('on',i===st); el.classList.toggle('past',i<st); }); }
+    if(typeof hoverCheck==='function'&&mx>=0) hoverCheck();
+    track.style.transform='translate3d('+(-x*s)+'px,0,0) scale('+s+')';
+    // images pop in once they reach the right third of the screen
+    pops.forEach(function(el){ el.classList.toggle('on',parseFloat(el.style.left)-x<vwd*.7); });
+    // about carousel drifts with the scroll
+    // carousel runs through all its images while About is held
+    var q=clamp((cur-xp)/P,0,1);
+    strip.style.transform='translate3d('+(-q*(ABW-CAR)*(strip.children.length-1))+'px,0,0)';
+  }
+  addEventListener('scroll',onScroll,{passive:true});
+  addEventListener('resize',layout);
+  // horizontal trackpad swipes also move the page
+  addEventListener('wheel',function(e){
+    if(Math.abs(e.deltaX)>Math.abs(e.deltaY)){e.preventDefault();scrollBy(0,e.deltaX);}
+  },{passive:false});
+
+  // jump links
+  document.querySelectorAll('[data-go]').forEach(function(el){
+    el.addEventListener('click',function(e){
+      e.preventDefault();
+      var g=el.getAttribute('data-go');
+      var x=g==='about'?xp:0;
+      scrollTo({top:toU(x)*s,behavior:'smooth'});
+    });
+  });
+
+  // videos only play when on screen
+  var vids=document.querySelectorAll('[data-v]');
+  var io=new IntersectionObserver(function(es){es.forEach(function(en){
+    if(en.isIntersecting){var pr=en.target.play();if(pr)pr.catch(function(){});}else en.target.pause();
+  })},{root:document.getElementById('stage'),rootMargin:'0px 200px'});
+  vids.forEach(function(v){io.observe(v)});
+
+  // key terms
+  var defs=[
+    'The West picturing Asia as exotic and mysterious, without asking the people who live there.',
+    'An early 1900s fear that East Asian people were a threat to the West.',
+    'A sci-fi style of neon, high-tech cities, inspired by Hong Kong and Tokyo.',
+    'Imagining China as the future, as either a threat or a fantasy.',
+    'Adopting "Chinese" habits, like hot water or house slippers, to join the trend.'
+  ];
+  var def=document.getElementById('def');
+  document.querySelectorAll('.term').forEach(function(t){
+    var i=+t.dataset.t;
+    function show(){def.textContent=glue(defs[i]);def.style.top=(parseFloat(t.style.top)-14)+'px';def.classList.add('on');}
+    t.addEventListener('mouseenter',show);
+    t.addEventListener('mouseleave',function(){def.classList.remove('on')});
+    t.addEventListener('click',function(){def.classList.contains('on')?def.classList.remove('on'):show()});
+  });
+
+  // voices: closing a card brings in the next one
+  var voices=[
+    {q:'"It\'s validating to be Chinese."',by:['a Sydney-based content creator, Vanessa Li','Guardian'],nw:true},
+    {q:'Found it refreshing that mainstream opinion about China had finally shifted, after years of seeing heavy Sinophobia online.',by:['Claire, Chinese-Canadian TikTok user.']},
+    {q:'Sherry Zhu, US content creator. She\'s a Chinese American TikToker with about 740,000 followers, and a central figure in the trend. She defends it, telling the Guardian she can\'t see how non-Chinese people drinking hot water would be negatively impactful.'},
+    {q:'"You met me at a very Chinese time of my life, which is EVERYDAY."',by:['Jimmy O. Yang, Hong Kong-born comedian','Harvard Independent']},
+    {q:'"I did go through a very Chinese time of my life. It was unpleasant."',by:['Blurrytokki, TikTok creator','inkl']},
+    {q:'Angela Shan Hu, Chinese Italian TikTok user. She says Chinese culture was long stereotyped as poor and loud, and that people are now seeing its centuries of history and wisdom.',by:['NBC']},
+    {q:'Evelyn Pang, UC Davis student. She wrote that she\'s glad the trend happened, because it made her face her own identity struggles and showed Chinese culture in a positive light.',by:['Her Campus']}
+  ];
+  var next=2, cards=document.querySelectorAll('.card');
+  function fill(card,v){
+    card.innerHTML='';
+    card.classList.toggle('phc',!!v.ph);
+    var q=document.createElement('p');q.className='q';q.textContent=glue(v.q);
+    if(v.nw){q.style.whiteSpace='nowrap';}
+    card.appendChild(q);
+    (v.by||[]).forEach(function(b){var p=document.createElement('p');p.className='by';p.textContent=b;card.appendChild(p);});
+    var x=document.createElement('button');x.className='x';x.setAttribute('aria-label','Close');x.innerHTML='<svg width="18" height="18" viewBox="0 0 76 76" aria-hidden="true"><path d="M41.377 38L66.9824 63.6426L63.6426 66.9824L38 41.377L12.3574 66.9824L9.01758 63.6426L34.623 38L9.01758 12.3574L12.3574 9.01758L38 34.623L63.6426 9.01758L66.9824 12.3574L41.377 38Z" fill="currentColor"/></svg>';
+    x.addEventListener('click',function(){close(card)});
+    card.appendChild(x);
+  }
+  // new cards land somewhere random in the black voices section,
+  // clear of the other cards and of the takeaway paragraph
+  function place(card){
+    var X0=15260,X1=17790,Y0=70,Y1=900, w=card.offsetWidth, h=card.offsetHeight, best=null, bestHit=1e9;
+    for(var t=0;t<30;t++){
+      var x=X0+Math.random()*Math.max(0,X1-X0-w), y=Y0+Math.random()*Math.max(0,Y1-Y0-h), hit=0;
+      cards.forEach(function(o){
+        if(o===card||o.style.visibility==='hidden') return;
+        var ox=parseFloat(o.style.left), oy=parseFloat(o.style.top), ow=o.offsetWidth, oh=o.offsetHeight;
+        var ix=Math.max(0,Math.min(x+w+40,ox+ow)-Math.max(x-40,ox)), iy=Math.max(0,Math.min(y+h+40,oy+oh)-Math.max(y-40,oy));
+        hit+=ix*iy;
+      });
+      if(hit<bestHit){bestHit=hit;best=[x,y]} if(!hit) break;
+    }
+    card.style.left=Math.round(best[0])+'px'; card.style.top=Math.round(best[1])+'px';
+  }
+  function close(card){
+    card.classList.add('out');
+    setTimeout(function(){
+      var shown=[].map.call(cards,function(c){return +c.dataset.v});
+      do{ next=(next+1)%voices.length; }while(shown.indexOf(next)>-1);
+      card.dataset.v=next; fill(card,voices[next]);
+      place(card);
+      requestAnimationFrame(function(){card.classList.remove('out')});
+    },360);
+  }
+  cards.forEach(function(c,i){c.dataset.v=i;fill(c,voices[i])});
+
+  // grain: same as the earlier site, nudged with a transform so nothing repaints
+  (function(){
+    var N=180,c=document.createElement('canvas');c.width=c.height=N;
+    var cx=c.getContext('2d'),d=cx.createImageData(N,N);
+    for(var i=0;i<d.data.length;i+=4){var v=Math.random()<.5?0:255;d.data[i]=d.data[i+1]=d.data[i+2]=v;d.data[i+3]=Math.random()*14}
+    cx.putImageData(d,0,0);document.documentElement.style.setProperty('--noise','url('+c.toDataURL()+')');
+    var g=document.getElementById('grainfx'),last=0;
+    if(matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+    (function tick(t){ if(t-last>80){last=t;g.style.transform='translate3d('+((Math.random()*90-45)|0)+'px,'+((Math.random()*90-45)|0)+'px,0)'} requestAnimationFrame(tick); })(0);
+  })();
+
+  // purchase pop-up
+  var buyPop=document.getElementById('buyPop');
+  function buyOpen(o){ buyPop.classList.toggle('open',o); if(o) document.getElementById('buyX').focus(); }
+  document.getElementById('bBuy').addEventListener('click',function(){buyOpen(true)});
+  document.getElementById('buyX').addEventListener('click',function(){buyOpen(false)});
+  document.getElementById('buyGo').addEventListener('click',function(e){e.preventDefault()});
+  buyPop.addEventListener('click',function(e){ if(e.target===buyPop) buyOpen(false); });
+  addEventListener('keydown',function(e){ if(e.key==='Escape') buyOpen(false); });
+  addEventListener('wheel',function(e){ if(buyPop.classList.contains('open')) e.preventDefault(); },{passive:false});
+
+  // cursor ball
+  var ball=document.getElementById('ball'), mx=-99, my=-99;
+  function hoverCheck(){
+    var el=document.elementFromPoint(mx,my);
+    ball.classList.toggle('on',!!(el&&el.closest&&el.closest('a,button,.term,.x')));
+  }
+  if(matchMedia('(pointer:fine)').matches){
+    addEventListener('mousemove',function(e){
+      mx=e.clientX; my=e.clientY;
+      ball.style.left=mx+'px'; ball.style.top=my+'px'; hoverCheck();
+    },{passive:true});
+    document.addEventListener('mouseleave',function(){ball.classList.remove('on')});
+  }
+
+  // no orphans: keep the last two words of each paragraph together
+  function glue(t){return t.replace(/\s+(\S+)\s*$/,'\u00a0$1')}
+  function deorphan(root){
+    root.querySelectorAll('p,.vbox,.def').forEach(function(el){
+      var w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT),n,last=null;
+      while(n=w.nextNode()) if(n.nodeValue.trim()) last=n;
+      if(last) last.nodeValue=glue(last.nodeValue);
+    });
+  }
+  deorphan(document);
+  if(document.fonts&&document.fonts.ready) document.fonts.ready.then(function(){ splitLines(); layout(); });
+  else splitLines();
+  layout();
+})();
+</script>
+</body>
+</html>
